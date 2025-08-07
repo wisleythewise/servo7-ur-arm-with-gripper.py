@@ -71,7 +71,7 @@ class ActionsCfg:
 
     arm_action = mdp.JointPositionActionCfg(
         asset_name="robot", 
-        joint_names=["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"], 
+        joint_names=["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"], 
         scale=1, 
         use_default_offset=True, 
         debug_vis=True
@@ -83,7 +83,7 @@ class CommandsCfg:
 
     ee_pose = mdp.UniformPoseCommandCfg(
         asset_name="robot",
-        body_name="gripper", # This is the body in the USD file
+        body_name="ee_link", # This is the body in the USD file
         resampling_time_range=(4.0, 4.0),
         debug_vis=True,
 # These are essentially ranges of poses that can be commanded for the end of the robot during training
@@ -141,12 +141,12 @@ class RewardsCfg:
     end_effector_position_tracking = RewTerm(
         func=mdp.position_command_error,
         weight=-0.2,
-        params={"asset_cfg": SceneEntityCfg("robot", body_names=["gripper"]), "command_name": "ee_pose"},
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=["ee_link"]), "command_name": "ee_pose"},
     )
     end_effector_position_tracking_fine_grained = RewTerm(
         func=mdp.position_command_error_tanh,
         weight=0.1,
-        params={"asset_cfg": SceneEntityCfg("robot", body_names=["gripper"]), "std": 0.1, "command_name": "ee_pose"},
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=["ee_link"]), "std": 0.1, "command_name": "ee_pose"},
     )
 
     # action penalty

@@ -22,24 +22,24 @@ spawn=sim_utils.UsdFileCfg(
 # What is its initial position of the robot, and its joints?
     init_state=ArticulationCfg.InitialStateCfg(
         joint_pos={
-            "shoulder_pan": 0.0,
-            "shoulder_lift": 1.712,
-            "elbow_flex": -1.712,
-            "wrist_flex": 0.0,
-            "wrist_roll": 0.0,
-            "gripper": 0.0,
+            "shoulder_pan_joint": 0.0,
+            "shoulder_lift_joint": -1.712,
+            "elbow_joint": 1.712,
+            "wrist_1_joint": 0.0,
+            "wrist_2_joint": 0.0,
+            "wrist_3_joint": 0.0,
         },
     ),
 # What parts of the robot move, and how stiff / damped are they?
     actuators={
         "arm": ImplicitActuatorCfg(
-            joint_names_expr=["shoulder_.*", "elbow_.*", "wrist_.*"],
+            joint_names_expr=[".*"],
             effort_limit=87.0,
             stiffness=800.0,
             damping=40.0,
         ),
         "gripper": ImplicitActuatorCfg(
-            joint_names_expr=["gripper"],
+            joint_names_expr=["finger_joint"],
             stiffness=280,
             damping=28
         ),
